@@ -1,0 +1,350 @@
+<!doctype html>
+<html>
+ <head>
+  <title>IntelliJ Markdown Preview</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';
+script-src 'self';
+style-src 'unsafe-inline';
+img-src file: *;
+connect-src 'none';
+font-src * data: *;
+object-src 'none';
+media-src 'none';
+child-src 'none';">
+  <style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style>
+  <style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style>
+  <style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style>
+  <style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style>
+  <style>/* Reworked by IntelliJ Team The MIT License (MIT) Copyright (c) JetBrains Adapted from https://github.com/sindresorhus/github-markdown-css The MIT License (MIT) Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */ @font-face { font-family: octicons-anchor; src: url(data:font/woff;charset=utf-8;base64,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) format('woff'); } body { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; font-family: Helvetica, Arial, freesans, sans-serif; font-size: 14px; line-height: 1.6; word-wrap: break-word; margin: 0 2em; } strong { font-weight: bold; } img { border: 0; } input { color: inherit; font: inherit; margin: 0; line-height: normal; } html input[disabled] { cursor: default; } input[type="checkbox"] { box-sizing: border-box; padding: 0; } body * { box-sizing: border-box; } input { font: 13px/1.4 Helvetica, arial, nimbussansl, liberationsans, freesans, clean, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; } a { text-decoration: none; } a:hover, a:active { text-decoration: underline; } hr { height: 1px; padding: 0; margin: 20px 0; border: 0 none; } hr:before { display: table; content: ""; } hr:after { display: table; clear: both; content: ""; } blockquote { margin: 0; } ul, ol { padding: 0; margin-top: 0; margin-bottom: 0; } ol ol, ul ol { list-style-type: lower-roman; } ul ul ol, ul ol ol, ol ul ol, ol ol ol { list-style-type: lower-alpha; } dd { margin-left: 0; } .octicon { font: normal normal normal 16px/1 octicons-anchor; display: inline-block; text-decoration: none; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } .octicon-link:before { content: '\f05c'; } .markdown-body &gt; *:first-child { margin-top: 0 !important; } .markdown-body &gt; *:last-child { margin-bottom: 0 !important; } .anchor { position: absolute; top: 0; left: 0; display: block; padding-right: 6px; padding-left: 30px; margin-left: -30px; } .anchor:focus { outline: none; } h1, h2, h3, h4, h5, h6 { position: relative; margin-top: 1em; margin-bottom: 16px; font-weight: bold; line-height: 1.4; } h1 .octicon-link, h2 .octicon-link, h3 .octicon-link, h4 .octicon-link, h5 .octicon-link, h6 .octicon-link { display: none; color: #000; vertical-align: middle; } h1:hover .anchor, h2:hover .anchor, h3:hover .anchor, h4:hover .anchor, h5:hover .anchor, h6:hover .anchor { padding-left: 8px; margin-left: -30px; text-decoration: none; } h1:hover .anchor .octicon-link, h2:hover .anchor .octicon-link, h3:hover .anchor .octicon-link, h4:hover .anchor .octicon-link, h5:hover .anchor .octicon-link, h6:hover .anchor .octicon-link { display: inline-block; } h1 { font-size: 2.2em; padding-top: 0.6em; } h1 .anchor { line-height: 1; } h2 { font-size: 1.8em; line-height: 1.2; padding-top: 0.6em; } h2 .anchor { line-height: 1.2; } h3 { font-size: 1.3em; line-height: 1; padding-top: 0.6em; } h3 .anchor { line-height: 1.2; } h4 { font-size: 1em; } h4 .anchor { line-height: 1.2; } h5 { font-size: 1em; } h5 .anchor { line-height: 1.1; } h6 { font-size: 1em; } h6 .anchor { line-height: 1.1; } p, blockquote, ul, ol, dl, table, pre { margin-top: 16px; margin-bottom: 16px; } pre.frontmatter-header { background-color: transparent; margin: 0; padding: 0; } ul, ol { padding-left: 2em; } ul ul, ul ol, ol ol, ol ul { margin-top: 0; margin-bottom: 0; } li &gt; p { margin-top: 0; margin-bottom: 0; } dl { padding: 0; } dl dt { padding: 0; margin-top: 16px; font-size: 1em; font-style: italic; font-weight: bold; } dl dd { padding: 0 16px; margin-bottom: 16px; } blockquote { padding: 10px 10px 10px 16px; border-left: 2px solid; border-radius: 0 3px 3px 0; } blockquote &gt; :first-child { margin-top: 0; } blockquote &gt; :last-child { margin-bottom: 0; } table { display: block; width: 100%; overflow: auto; word-break: normal; border-collapse: collapse; border-spacing: 0; font-size: 1em; } table th { font-weight: bold; } table th, table td { padding: 6px 13px; background: transparent; } table tr { border-top: 1px solid; } img { max-width: 100%; box-sizing: border-box; } code { font: 0.9em "JetBrains Mono", Consolas, "Liberation Mono", Menlo, Courier, monospace; padding: 0.2em 0.4em; margin: 2px; border-radius: 3px; } pre &gt; code { padding: 0; margin: 0; font-size: 100%; word-break: normal; white-space: pre; background: transparent; border: 0; } .highlight { margin-bottom: 16px; } .highlight pre, pre { font: 0.85em "JetBrains Mono", Consolas, "Liberation Mono", Menlo, Courier, monospace; padding: 16px; overflow: auto; line-height: 1.45; border-radius: 3px; } pre code { display: inline; max-width: initial; padding: 0; margin: 0; overflow: initial; line-height: inherit; word-wrap: normal; background-color: transparent; border: 0; } pre code:before, pre code:after { content: normal; } kbd { font: 0.9em "JetBrains Mono", Consolas, "Liberation Mono", Menlo, Courier, monospace; padding: 0.2em 0.4em; margin: 2px; border-radius: 3px; } .task-list-item { list-style-type: none; } .task-list-item + .task-list-item { margin-top: 3px; } .task-list-item input { margin: 0 0.35em 0.25em -0.6em; vertical-align: middle; } :checked + .radio-label { z-index: 1; position: relative; } span.user-del { text-decoration: line-through; } ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { -webkit-border-radius: 10px; } ::-webkit-scrollbar-track:vertical { -webkit-box-shadow: -1px 0 0 #ededed; } ::-webkit-scrollbar-track { background-color: transparent; } ::-webkit-scrollbar { width: 6px; }</style>
+  <style>:root { --default-font-size: 13px; --scale: 1.0; } body { background-color: rgba(255, 255, 255, 255.0); font-size: var(--default-font-size) !important; transform: scale(var(--scale)) !important; transform-origin: 0 0; } body, p, blockquote, ul, ol, dl, table, pre, code, tr { color: rgba(8, 8, 8, 255.0); } a { color: rgba(49, 95, 189, 255.0); } table td, table th { border: 1px solid rgba(235, 236, 240, 255.0); } hr { background-color: rgba(235, 236, 240, 255.0); } kbd, tr { border: 1px solid rgba(235, 236, 240, 255.0); } h6 { color: rgba(129, 133, 148, 255.0); } blockquote { border-left: 2px solid rgba(49, 95, 189, 0.4); } blockquote, code, pre { background-color: rgba(212, 222, 231, 0.24705882352941178); } ::-webkit-scrollbar { width: 10px; height: 10px; background-color: rgba(0, 0, 0, 0); } ::-webkit-scrollbar-track { background-color: rgba(0, 0, 0, 0); } ::-webkit-scrollbar-track:hover { background-color: rgba(0, 0, 0, 0); } ::-webkit-scrollbar-thumb { background-color: rgba(115, 115, 115, 0.200000); border-radius: 0px; border-width: 1px; border-style: solid; border-color: rgba(0, 0, 0, 0); background-clip: padding-box; outline: 1px solid rgba(89, 89, 89, 0.200000); outline-offset: -1px; } ::-webkit-scrollbar-thumb:hover { background-color: rgba(115, 115, 115, 0.278431); border-radius: 0px; border-width: 1px; border-style: solid; border-color: rgba(0, 0, 0, 0); background-clip: padding-box; outline: 1px solid rgba(89, 89, 89, 0.278431); outline-offset: -1px; } ::-webkit-scrollbar-corner { background-color: rgba(0, 0, 0, 0); } ::-webkit-scrollbar-button { display:none; }</style>
+  <style>/* Copyright 2000-2021 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. */ .code-fence-highlighter-copy-button { display: flex; position: absolute; float: left; margin-left: -1em; margin-top: -1em; } .code-fence-highlighter-copy-button-icon { visibility: hidden; max-width: 1em; } .code-fence:hover .code-fence-highlighter-copy-button-icon { visibility: visible; /*noinspection CssUnknownTarget*/ content: url("copy-button-copy-icon.png"); } .code-fence:hover .code-fence-highlighter-copy-button:hover .code-fence-highlighter-copy-button-icon { /*noinspection CssUnknownTarget*/ content: url("copy-button-copy-icon-hovered.png"); cursor: pointer; } .code-fence-highlighter-copy-button .tooltiptext { visibility: hidden; width: 120px; background-color: rgba(85, 85, 85, 0.4); color: #fff; text-align: center; border-radius: 6px; padding: 2px 0; position: absolute; font-size: 10px; z-index: 1; top: -4px; left: 120%; opacity: 0; transition: opacity 0.3s; } .code-fence-highlighter-copy-button:hover .tooltiptext { visibility: visible; opacity: 1; }</style>
+  <style>/* Copyright 2000-2021 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. */ .run-icon &gt; img { max-width: 1em; vertical-align: text-top; margin-right: 0.3em; } .code-block { position: absolute; left: 1em; } .hidden { display: none; }</style>
+ </head>
+ <body>
+  <div md-src-pos="0..7089">
+   <h1 id="паспорт-проекта-logicgame" md-src-pos="0..30">Паспорт проекта: «logicGame»</h1>
+   <p md-src-pos="32..386"><strong md-src-pos="32..54">Краткая аннотация:</strong> <span md-src-pos="55..64">logicGame</span> <span md-src-pos="65..66">—</span> <span md-src-pos="67..107">это консольное приложение на языке Java,</span> <span md-src-pos="108..173">предназначенное для увлекательного проведения свободного времени.</span> <span md-src-pos="174..236">Программа позволяет проходить готовые уровни и создавать свои,</span> <span md-src-pos="237..264">используя свое воображение.</span> <span md-src-pos="265..386">Приложение решает проблему отсутствия интеллектуального занятия без интернета и помогает пользователю развивать мышление.</span></p>
+   <h2 id="цель-и-задачи-проекта" md-src-pos="388..412">Цель и задачи проекта</h2>
+   <h3 id="цель-проекта" md-src-pos="414..430">Цель проекта</h3>
+   <p md-src-pos="431..622"><span md-src-pos="431..512">Разработка собственного консольного приложения для проведения свободного времени,</span> <span md-src-pos="513..622">а также закрепление на практике навыков начального программирования и изучения новых возможностей языка Java.</span></p>
+   <h3 id="задачи-по-проекту" md-src-pos="624..645">Задачи по проекту</h3>
+   <p md-src-pos="646..723"><span md-src-pos="646..667">Ниже приведены этапы,</span> <span md-src-pos="668..722">которые необходимо пройти для достижения конечной цели</span>:</p>
+   <ol md-src-pos="724..1243">
+    <li md-src-pos="724..834">Повторить основные правила программирования, изучить недостающий материал, продумать функционал приложения.</li>
+    <li md-src-pos="835..913">Создать первый вариант кода и довести его до полной готовности к улучшению.</li>
+    <li md-src-pos="914..1019">Реализовать основной функционал приложения и консольный интерфейс взаимодействия кода с пользователем.</li>
+    <li md-src-pos="1020..1113">Обеспечить защиту программы от некорректного пользовательского ввода, спама, багов, дюпов.</li>
+    <li md-src-pos="1114..1243">Провести тестирование всего приложения, проверить весь функционал, внести последние правки и подготовить проект к презентации.</li>
+   </ol>
+   <h2 id="1-анализ-предметной-области" md-src-pos="1245..1276">1. Анализ предметной области</h2>
+   <h3 id="11-предметная-область" md-src-pos="1278..1305">1.1. Предметная область</h3>
+   <p md-src-pos="1306..1355"><span md-src-pos="1306..1355">Разработка компьютерных игр на логику и мышление.</span></p>
+   <h3 id="12-объект-исследования" md-src-pos="1357..1385">1.2. Объект исследования</h3>
+   <p md-src-pos="1386..1547"><span md-src-pos="1386..1482">Механика пошагового перемещения игрока по двумерному лабиринту с ограниченным количеством ходов,</span> <span md-src-pos="1483..1525">сбором ресурсов и ловушками на примере игр</span> "<span md-src-pos="1527..1533">Змейка</span>"<span md-src-pos="1534..1535">,</span> "<span md-src-pos="1537..1545">Лабиринт</span>"<span md-src-pos="1546..1547">.</span></p>
+   <h2 id="2-основание-для-разработки-актуальность" md-src-pos="1549..1594">2. Основание для разработки (актуальность)</h2>
+   <p md-src-pos="1595..1899"><span md-src-pos="1595..1659">Программа нужна для доступного и интересного проведения времени,</span> <span md-src-pos="1660..1689">но также для развития логики,</span> <span md-src-pos="1690..1698">анализа,</span> <span md-src-pos="1699..1796">креативности прямо на своем устройстве без необходимости устанавливать дополнительные приложения.</span> <span md-src-pos="1797..1899">Для создателя программы это дополнительное изучение и закрепление ранее полученных знаний на практике.</span></p>
+   <h2 id="требования-к-по" md-src-pos="1901..1919">Требования к ПО</h2>
+   <ul md-src-pos="1921..2394">
+    <li md-src-pos="1921..1975"><strong md-src-pos="1923..1938">Устройство:</strong> Наличие ноутбука/компьютера/макбука.</li>
+    <li md-src-pos="1976..2055"><strong md-src-pos="1978..1999">Windows Terminal:</strong> современное приложение-эмулятор терминала от Microsoft.</li>
+    <li md-src-pos="2056..2211"><strong md-src-pos="2058..2077">Структура кода:</strong> использование изученных возможностей языка Java (условные операторы, циклы, массивы/коллекции, методы, классы, обработка исключений).</li>
+    <li md-src-pos="2212..2394"><strong md-src-pos="2214..2256">Возможность работы в реальном времени:</strong> программа должна реагировать на команды пользователя в реальном времени и отображать актуальное состояние системы после каждого действия.</li>
+   </ul>
+   <h2 id="функциональные-возможности-требования" md-src-pos="2396..2438">Функциональные возможности (требования)</h2>
+   <p md-src-pos="2440..2482"><span md-src-pos="2440..2481">Пользователь приложения имеет возможность</span>:</p>
+   <ol md-src-pos="2483..2924">
+    <li md-src-pos="2483..2545">Ознакомиться с правилами игры и запустить ее через <code md-src-pos="2537..2544">START</code>.</li>
+    <li md-src-pos="2546..2638">Выбирать карту / создание карты перед началом игры через ввод числа от 1-10 или <code md-src-pos="2629..2637">CREATE</code>.</li>
+    <li md-src-pos="2639..2736">Перемещаться по игровому полю с помощью управления "w"-вверх, "a"-влево, "s"-вниз, "d"-вправо.</li>
+    <li md-src-pos="2737..2826">Отслеживать текущие показатели (здоровье, баланс, оставшиеся ходы) в реальном времени.</li>
+    <li md-src-pos="2827..2924">Возможность увидеть итоговый результат (победа или поражение) при достижении цели или неудаче.</li>
+   </ol>
+   <h2 id="нефункциональные-возможности-требования" md-src-pos="2926..2970">Нефункциональные возможности (требования)</h2>
+   <ul md-src-pos="2972..3531">
+    <li md-src-pos="2972..3199"><strong md-src-pos="2974..2995">Защита от ошибок:</strong> при вводе некорректных команд или данных программа не завершается аварийно с ошибкой, а выводит предупреждение и запрашивает повторный ввод / завершает работу программы и уведомляет об этом пользователя.</li>
+    <li md-src-pos="3200..3309"><strong md-src-pos="3202..3220">Время отклика:</strong> мгновенный отклик на команды пользователя (время обработки одного хода менее 1 секунды).</li>
+    <li md-src-pos="3310..3419"><strong md-src-pos="3312..3337">Кроссплатформенность:</strong> корректный запуск на ОС Windows, Linux и macOS при наличии установленной JRE/JDK.</li>
+    <li md-src-pos="3420..3531"><strong md-src-pos="3422..3442">Читаемость кода:</strong> понятные названия переменных и методов, наличие комментариев в ключевых участках логики.</li>
+   </ul>
+   <h2 id="используемые-референсы" md-src-pos="3533..3558">Используемые референсы</h2>
+   <ul md-src-pos="3560..3789">
+    <li md-src-pos="3560..3686"><strong md-src-pos="3562..3636">Отсутствует полноценный источник, на который опирались при разработке:</strong> за основу была взята механика консольных ходилок.</li>
+    <li md-src-pos="3687..3789"><strong md-src-pos="3689..3703">ИИ Gemini:</strong> использован при создании цветного текста и перевода ввода в верхний и нижний регистр.</li>
+   </ul>
+   <h2 id="используемые-технологии" md-src-pos="3791..3817">Используемые технологии</h2>
+   <table md-src-pos="3819..4003">
+    <thead>
+     <tr md-src-pos="3819..3858">
+      <th md-src-pos="3820..3831">Категория</th>
+      <th md-src-pos="3832..3857">Инструмент / Технология</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr md-src-pos="3875..3921">
+      <td md-src-pos="3876..3903"><strong md-src-pos="3877..3902">Язык программирования</strong></td>
+      <td md-src-pos="3904..3920">Java 24 версия</td>
+     </tr>
+     <tr class="intellij-row-even" md-src-pos="3922..3968">
+      <td md-src-pos="3923..3951"><strong md-src-pos="3924..3950">Среда разработки (IDE)</strong></td>
+      <td md-src-pos="3952..3967">IntelliJ IDEA</td>
+     </tr>
+     <tr md-src-pos="3969..4003">
+      <td md-src-pos="3970..3986"><strong md-src-pos="3971..3985">Библиотеки</strong></td>
+      <td md-src-pos="3987..4002">Map и Scanner</td>
+     </tr>
+    </tbody>
+   </table>
+   <h2 id="описание-процесса-разработки" md-src-pos="4005..4036">Описание процесса разработки</h2>
+   <p md-src-pos="4038..4089"><span md-src-pos="4038..4088">Работа над проектом проводилась в несколько этапов</span>:</p>
+   <ol md-src-pos="4090..4496">
+    <li md-src-pos="4090..4194"><strong md-src-pos="4093..4121">Как будет работать игра:</strong> определены правила взаимодействия элементов, условия победы и поражения.</li>
+    <li md-src-pos="4195..4322"><strong md-src-pos="4198..4222">Создание переменных:</strong> реализована генерация карты, система подсчёта показателей хп, денег, ходов и обработка перемещения.</li>
+    <li md-src-pos="4323..4409"><strong md-src-pos="4326..4340">Интерфейс:</strong> добавлен текстовый вывод правил и карты, чтение команд пользователя.</li>
+    <li md-src-pos="4410..4496"><strong md-src-pos="4413..4425">Отладка:</strong> Во время разработки был исправлен вывод текста и точный подсчет ходов.</li>
+   </ol>
+   <h2 id="описание-тестирования" md-src-pos="4498..4522">Описание тестирования</h2>
+   <p md-src-pos="4524..4625"><span md-src-pos="4524..4624">Работоспособность приложения проверялась методом ручного прогон-тестирования в консоли IntelliJ IDEA</span>:</p>
+   <ul md-src-pos="4626..5160">
+    <li md-src-pos="4626..4747"><strong md-src-pos="4628..4660">Проверка основного сценария:</strong> протестировано успешное прохождение от запуска до финального экрана различных уровней.</li>
+    <li md-src-pos="4748..4903"><strong md-src-pos="4750..4781">Проверка граничных условий:</strong> проверено поведение программы при обнулении здоровья, нехватке очков/денег и окончании лимита ходов во время прохождения.</li>
+    <li md-src-pos="4904..5160"><strong md-src-pos="4906..4940">Проверка на некорректный ввод:</strong> протестирован ввод пустых строк, случайных символов и команд в разном регистре. Программа корректно обрабатывает неверный ввод без аварийного завершения или выдавала текст, в котором объясняла ошибку и завершала работу.</li>
+   </ul>
+   <h2 id="описание-установки-и-запуска-программы" md-src-pos="5162..5203">Описание установки и запуска программы</h2>
+   <h3 id="системные-требования" md-src-pos="5205..5229">Системные требования</h3>
+   <ul md-src-pos="5231..5326">
+    <li md-src-pos="5231..5283">Операционная система: Windows 11, Linux или macOS.</li>
+    <li md-src-pos="5284..5326">Установленный пакет <strong md-src-pos="5306..5313">JDK</strong> или <strong md-src-pos="5318..5325">JRE</strong>.</li>
+   </ul>
+   <h3 id="порядок-запуска" md-src-pos="5328..5347">Порядок запуска</h3>
+   <ol md-src-pos="5349..5547">
+    <li md-src-pos="5349..5406">Скачать или клонировать проект на локальный компьютер.</li>
+    <li md-src-pos="5407..5483">Открыть папку проекта <code md-src-pos="5432..5445">End_project</code> в среде разработки <strong md-src-pos="5465..5482">IntelliJ IDEA</strong>.</li>
+    <li md-src-pos="5484..5547">Открыть главный класс <code md-src-pos="5509..5521">Main4.java</code> и запустить метод <code md-src-pos="5540..5546">main</code>.</li>
+   </ol>
+   <p md-src-pos="5549..5626"><em md-src-pos="5549..5626">(Опционально — запуск собранного JAR-файла через командную строку Windows):</em></p>
+   <pre class="code-fence" md-src-pos="5627..5674"><div class="code-fence-highlighter-copy-button" data-fence-content="Y2hjcCA2NTAwMQpqYXZhIC1qYXIgRW5kX3Byb2plY3QuamFy">
+  <img class="code-fence-highlighter-copy-button-icon" data-original-src="" src="http://localhost:63342/markdownPreview/1143803991/?_ijt=rm8mg39322p7itqqtkki4b28au">
+  <span class="tooltiptext">Copy to clipboard</span>
+</div><code class="language-cmd" md-src-pos="5627..5674"><span md-src-pos="5627..5634"></span><span md-src-pos="5634..5645">chcp 65001
+</span><span md-src-pos="5645..5671">java -jar End_project.jar
+</span><span md-src-pos="5671..5674"></span></code></pre>
+   <h2 id="описание-сценария-использования-программы" md-src-pos="5676..5720">Описание сценария использования программы</h2>
+   <p md-src-pos="5722..5786"><span md-src-pos="5722..5785">Типовой сценарий работы пользователя выглядит следующим образом</span>:</p>
+   <ol md-src-pos="5788..6676">
+    <li md-src-pos="5788..6144">После запуска программы на экране отображаются правила и приглашение ко вводу:
+     <pre class="code-fence" md-src-pos="5873..6144"><div class="code-fence-highlighter-copy-button" data-fence-content="0KLQqyDQn9Ce0J/QkNCbINCSINCa0KDQo9Ci0KPQriDQmNCT0KDQoyEhIQrQn9Cg0JDQktCY0JvQkDoK0JLQq9CR0JjQoNCQ0Jkg0JrQkNCg0KLQoyDQmCDQn9Cg0J7QpdCe0JTQmCDQldCVCtCU0JXQndCs0JPQmCDQn9Ce0JzQntCT0KPQoiDQotCV0JHQlSDQn9Cg0J7QmdCi0Jgg0JjQk9Cg0KMgKNC90LDQtNC+IDIwMCkK0JrQm9CV0KLQmtCYICjQnCkg0KHQndCV0KHQo9CiINCi0JXQkdCVINCf0J4g0J/QntCb0J7QktCY0J3QlSDQpdCfCtCi0JLQntCvINCX0JDQlNCQ0KfQkCDQo9Ch0J/QldCo0J3QniDQlNCe0JnQotCYINCU0J4g0JrQm9CV0KLQmtCYICjQlSkg0JfQkCDRg9C60LDQt9Cw0L3QvdGL0LUg0KXQntCU0KsK0KPQlNCQ0KfQmCEKCtCU0LvRjyDQvdCw0YfQsNC70LAg0LLQstC10LTQuCBTVEFSVDo=">
+  <img class="code-fence-highlighter-copy-button-icon" data-original-src="" src="http://localhost:63342/markdownPreview/1143803991/?_ijt=rm8mg39322p7itqqtkki4b28au">
+  <span class="tooltiptext">Copy to clipboard</span>
+</div><code class="language-text" md-src-pos="5873..6144"><span md-src-pos="6692..6700"></span><span md-src-pos="6700..6726">ТЫ ПОПАЛ В КРУТУЮ ИГРУ!!!
+</span><span md-src-pos="6726..6735">ПРАВИЛА:
+</span><span md-src-pos="6735..6762">ВЫБИРАЙ КАРТУ И ПРОХОДИ ЕЕ
+</span><span md-src-pos="6762..6805">ДЕНЬГИ ПОМОГУТ ТЕБЕ ПРОЙТИ ИГРУ (надо 200)
+</span><span md-src-pos="6805..6843">КЛЕТКИ (М) СНЕСУТ ТЕБЕ ПО ПОЛОВИНЕ ХП
+</span><span md-src-pos="6843..6901">ТВОЯ ЗАДАЧА УСПЕШНО ДОЙТИ ДО КЛЕТКИ (Е) ЗА указанные ХОДЫ
+</span><span md-src-pos="6901..6908">УДАЧИ!
+</span><span md-src-pos="6908..6909">
+</span><span md-src-pos="6909..6933">Для начала введи START:
+</span><span md-src-pos="6957..6963"></span></code></pre></li>
+    <li md-src-pos="6145..6203">Пользователь вводит команду <code md-src-pos="6176..6183">START</code> и нажимает <code md-src-pos="6195..6202">Enter</code>.</li>
+    <li md-src-pos="6204..6420">В консоль выводится приветствие и предложение сыграть:
+     <pre class="code-fence" md-src-pos="6265..6420"><div class="code-fence-highlighter-copy-button" data-fence-content="0JzQvtC70L7QtNGH0LjQvdCwLCDQstGL0LHQtdGA0Lgg0LrQsNGA0YLRgyDQvtGCIDEg0LTQviAxMCwg0LLQstC10LTRjyDQv9C+0LTRhdC+0LTRj9GJ0LXQtSDRh9C40YHQu9C+CtCi0Ysg0LTQsNC20LUg0LzQvtC20LXRiNGMINGB0L7Qt9C00LDRgtGMINGB0LLQvtGOINC60LDRgNGC0YMg0YfQtdGA0LXQtyBDUkVBVEUK0JjQu9C4INCy0LLQtdC00LggRVhJVCDQtNC70Y8g0LLRi9GF0L7QtNCw">
+  <img class="code-fence-highlighter-copy-button-icon" data-original-src="" src="http://localhost:63342/markdownPreview/1143803991/?_ijt=rm8mg39322p7itqqtkki4b28au">
+  <span class="tooltiptext">Copy to clipboard</span>
+</div><code class="language-text" md-src-pos="6265..6420"><span md-src-pos="7107..7115"></span><span md-src-pos="7115..7174">Молодчина, выбери карту от 1 до 10, введя подходящее число
+</span><span md-src-pos="7174..7221">Ты даже можешь создать свою карту через CREATE
+</span><span md-src-pos="7221..7247">Или введи EXIT для выхода
+</span><span md-src-pos="7256..7262"></span></code></pre></li>
+    <li md-src-pos="6421..6540">После выбора карты пользователю необходимо набрать 200 монет, и не потеряв хп на полях "M", добраться до финиша "E".</li>
+    <li md-src-pos="6541..6676">Если пользователь выбрал <code md-src-pos="6569..6577">CREATE</code>, то ему будет предложено установить кол-во ходов и хп персонажа, а также пошагово построить карту.</li>
+   </ol>
+   <h2 id="описание-пользовательского-интерфейса" md-src-pos="6678..6718">Описание пользовательского интерфейса</h2>
+   <p md-src-pos="6720..6791"><span md-src-pos="6720..6790">Взаимодействие с программой строится через текстовые команды в консоли</span>:</p>
+   <ul md-src-pos="6792..7088">
+    <li md-src-pos="6792..6862">Все команды вводятся с клавиатуры и подтверждаются клавишей <code md-src-pos="6854..6861">Enter</code>.</li>
+    <li md-src-pos="6863..7088">Команды:
+     <ul md-src-pos="6876..7088">
+      <li md-src-pos="6876..6908"><code md-src-pos="6879..6886">Start</code> - запустить программу</li>
+      <li md-src-pos="6911..6964">числа от 1-10, <code md-src-pos="6929..6937">CREATE</code> - отвечают за выбор уровня</li>
+      <li md-src-pos="6967..7037"><code md-src-pos="6970..6976">EXIT</code> - позволяет завершить работу программы на этапе выбора карты</li>
+      <li md-src-pos="7040..7088"><code md-src-pos="7043..7052">w/a/s/d</code> - отвечают за управление персонажем</li>
+     </ul></li>
+   </ul>
+  </div>
+ </body>
+</html>
